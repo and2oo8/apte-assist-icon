@@ -159,28 +159,24 @@
               Buttongrafik:
             </label>
 
-            <select
-              id="iconSelect"
-              class="rounded-md bg-white border border-slate-300
-                     text-[#26303D] px-3 py-1.5 text-xs font-medium
-                     focus:outline-none focus:ring-2
-                     focus:ring-[#9C2A3C]">
+    <select
+  id="iconSelect"
+  class="rounded-md bg-white border border-slate-300
+         text-[#26303D] px-3 py-1.5 text-xs font-medium
+         focus:outline-none focus:ring-2
+         focus:ring-[#9C2A3C]">
 
-              <option value="">Standardlogo</option>
-              <option value="Icon1.svg">Icon1.svg</option>
-              <option value="Icon2.svg">Icon2.svg</option>
-              <option value="Icon3.svg">Icon3.svg</option>
-              <option value="Icon4.svg">Icon4.svg</option>
+  <option value="Icon1.svg">Icon1.svg</option>
+  <option value="Icon2.svg">Icon2.svg</option>
+  <option value="Icon3.svg">Icon3.svg</option>
+  <option value="Icon4.svg">Icon4.svg</option>
+  <option value="Icon5.svg" selected>Icon5.svg</option>
+  <option value="Icon6.svg">Icon6.svg</option>
+  <option value="Icon7.svg">Icon7.svg</option>
+  <option value="Icon8.svg">Icon8.svg</option>
+  <option value="Icon9.svg">Icon9.svg</option>
 
-              <!-- STANDARD: ICON5 -->
-              <option value="Icon5.svg" selected>Icon5.svg</option>
-
-              <option value="Icon6.svg">Icon6.svg</option>
-              <option value="Icon7.svg">Icon7.svg</option>
-              <option value="Icon8.svg">Icon8.svg</option>
-              <option value="Icon9.svg">Icon9.svg</option>
-
-            </select>
+</select>
 
           </div>
 
@@ -1936,57 +1932,36 @@
       document.getElementById('iconSelect');
 
 
-    function selectIcon(filename) {
+ function selectIcon(filename) {
 
-      if (!filename) {
+  const allowedIcons = [
+    'Icon1.svg',
+    'Icon2.svg',
+    'Icon3.svg',
+    'Icon4.svg',
+    'Icon5.svg',
+    'Icon6.svg',
+    'Icon7.svg',
+    'Icon8.svg',
+    'Icon9.svg'
+  ];
 
-        appState.customGraphicHtml = '';
+  if (!allowedIcons.includes(filename)) {
+    notify('Ungültige Buttongrafik.');
+    return;
+  }
 
-        appState.customGraphicLabel = '';
+  appState.customGraphicHtml =
+    `<img src="${filename}" alt="${filename}" />`;
 
-        renderMockupButtonAndPosition();
+  appState.customGraphicLabel = filename;
 
-        notify('Standardlogo ausgewählt.');
+  iconSelect.value = filename;
 
-        return;
+  renderMockupButtonAndPosition();
 
-      }
-
-
-      // NUR DIE VORGESEHENEN DATEINAMEN AKZEPTIEREN
-
-      const allowedIcons = [
-        'Icon1.svg',
-        'Icon2.svg',
-        'Icon3.svg',
-        'Icon4.svg',
-        'Icon5.svg',
-        'Icon6.svg',
-        'Icon7.svg',
-        'Icon8.svg',
-        'Icon9.svg'
-      ];
-
-
-      if (!allowedIcons.includes(filename)) {
-
-        notify('Ungültige Buttongrafik.');
-
-        return;
-
-      }
-
-
-      appState.customGraphicHtml =
-        `<img src="${filename}" alt="${filename}" />`;
-
-      appState.customGraphicLabel = filename;
-
-      renderMockupButtonAndPosition();
-
-      notify(`Buttongrafik „${filename}“ ausgewählt.`);
-
-    }
+  notify(`Buttongrafik „${filename}“ ausgewählt.`);
+}
 
 
     iconSelect.addEventListener('change', (event) => {
@@ -2073,21 +2048,15 @@
     // STANDARDLOGO WIEDERHERSTELLEN
     // ======================================================
 
-    document.getElementById(
-      'resetDefaultGraphicBtn'
-    ).addEventListener('click', () => {
+document.getElementById(
+  'resetDefaultGraphicBtn'
+).addEventListener('click', () => {
 
-      appState.customGraphicHtml = '';
+  selectIcon('Icon5.svg');
 
-      appState.customGraphicLabel = '';
+  notify('Standardlogo Icon5.svg wiederhergestellt.');
 
-      iconSelect.value = '';
-
-      renderMockupButtonAndPosition();
-
-      notify('Standardlogo wiederhergestellt.');
-
-    });
+});
 
 
     // ======================================================
