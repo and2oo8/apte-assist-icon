@@ -159,22 +159,17 @@
               Buttongrafik:
             </label>
 
-    <select
+<select
   id="iconSelect"
   class="rounded-md bg-white border border-slate-300
          text-[#26303D] px-3 py-1.5 text-xs font-medium
          focus:outline-none focus:ring-2
          focus:ring-[#9C2A3C]">
 
-  <option value="Icon1.svg">Icon1.svg</option>
+  <option value="Icon1.svg" selected>Icon1.svg</option>
   <option value="Icon2.svg">Icon2.svg</option>
   <option value="Icon3.svg">Icon3.svg</option>
   <option value="Icon4.svg">Icon4.svg</option>
-  <option value="Icon5.svg" selected>Icon5.svg</option>
-  <option value="Icon6.svg">Icon6.svg</option>
-  <option value="Icon7.svg">Icon7.svg</option>
-  <option value="Icon8.svg">Icon8.svg</option>
-  <option value="Icon9.svg">Icon9.svg</option>
 
 </select>
 
@@ -1397,7 +1392,7 @@
 
     const DEFAULT_ASSISTANT_NAME = 'APTE-NG KI-Assistent';
 
-    const DEFAULT_ICON = 'Icon5.svg';
+    const DEFAULT_ICON = 'Icon1.svg';
 
 
     // ======================================================
@@ -1938,12 +1933,7 @@
     'Icon1.svg',
     'Icon2.svg',
     'Icon3.svg',
-    'Icon4.svg',
-    'Icon5.svg',
-    'Icon6.svg',
-    'Icon7.svg',
-    'Icon8.svg',
-    'Icon9.svg'
+    'Icon4.svg'
   ];
 
   if (!allowedIcons.includes(filename)) {
@@ -2052,9 +2042,9 @@ document.getElementById(
   'resetDefaultGraphicBtn'
 ).addEventListener('click', () => {
 
-  selectIcon('Icon5.svg');
+  selectIcon('Icon1.svg');
 
-  notify('Standardlogo Icon5.svg wiederhergestellt.');
+  notify('Standardlogo Icon1.svg wiederhergestellt.');
 
 });
 
