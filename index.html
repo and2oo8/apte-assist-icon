@@ -45,24 +45,11 @@
     }
 
     /* Auto-Zustand über echte CSS-Pseudoklassen */
-    .ai-mockup-btn.mode-auto:hover {
+    .ai-mockup-btn:hover {
       transform: translateY(-1px) scale(1.03);
     }
-    .ai-mockup-btn.mode-auto:active {
+    .ai-mockup-btn:active {
       transform: scale(0.95);
-    }
-
-    /* Erzwungene Zustände für die Prüfung */
-    .ai-mockup-btn.mode-hover {
-      transform: translateY(-1px) scale(1.03);
-      filter: brightness(1.04);
-    }
-    .ai-mockup-btn.mode-active {
-      transform: scale(0.95);
-    }
-    .ai-mockup-btn.mode-disabled {
-      cursor: not-allowed;
-      opacity: 0.92;
     }
 
     /* Custom Scrollbar für die simulierte Startseite und den Chat */
@@ -127,32 +114,8 @@
         </div>
       </div>
 
-      <!-- Untere Zeile: Vorlagen, Zustand, Größe und Position -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-white/10 text-xs">
-        <div class="flex items-center gap-2">
-          <label for="presetSelect" class="text-slate-300 font-medium shrink-0">Vorlage:</label>
-          <select id="presetSelect"
-                  class="w-full rounded-md bg-[#2A3544] border border-slate-600 text-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#E64C63]">
-            <option value="diamond15" selected>15,0° Raute + Diamant (Aussparung)</option>
-            <option value="star15">15,0° Raute + Stern (ohne Aussparung)</option>
-            <option value="diamond11">11,3° Raute + Diamant (Vorher)</option>
-            <option value="brandRed">15,0° Raute in Markenrot (#9C2A3C)</option>
-            <option value="closeX">Schließen-Zustand (×)</option>
-          </select>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <label for="stateSelect" class="text-slate-300 font-medium shrink-0">Zustand:</label>
-          <select id="stateSelect"
-                  class="w-full rounded-md bg-[#2A3544] border border-slate-600 text-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#E64C63]">
-            <option value="auto" selected>Auto (Maus / Klick)</option>
-            <option value="normal">Normal (Ruhezustand)</option>
-            <option value="hover">Mausover (Hover)</option>
-            <option value="active">Gedrückt (Active)</option>
-            <option value="disabled">Nicht verfügbar (Disabled)</option>
-          </select>
-        </div>
-
+      <!-- Untere Zeile: Größe und Position -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-white/10 text-xs">
         <div class="flex items-center gap-2">
           <span class="text-slate-300 font-medium shrink-0">Größe:</span>
           <div class="inline-flex rounded-md bg-[#2A3544] border border-slate-600 p-0.5 w-full">
@@ -446,7 +409,7 @@
       <div id="aiButtonLayer"
            class="fixed sm:absolute bottom-5 right-5 z-20 transition-all duration-200">
         <button type="button" id="aiMockupButton"
-                class="ai-mockup-btn mode-auto"
+                class="ai-mockup-btn"
                 aria-expanded="false"
                 aria-controls="aiAssistantWindow"
                 aria-label="KI-Assistent öffnen">
@@ -616,74 +579,16 @@
     ];
 
     /**
-     * Vordefinierte SVG-Vorlagen für den KI-Button (inkl. 15,0° Raute + Diamant mit Aussparung,
-     * 15,0° Raute + Stern ohne Aussparung und 11,3° Raute).
+     * Standard-SVG für den KI-Button (15,0° Raute + Diamant mit Aussparung).
      */
     const RAUTE_15_PATH = 'M -1.10 -15.84 L 1.79 -15.84 L -6.70 15.84 L -9.59 15.84 Z M 6.70 -15.84 L 9.59 -15.84 L 1.10 15.84 L -1.79 15.84 Z M -8.67 -6.63 L 12.22 -6.63 L 11.30 -3.21 L -9.58 -3.21 Z M -11.30 3.21 L 9.58 3.21 L 8.67 6.63 L -12.22 6.63 Z';
-    const RAUTE_11_PATH = 'M -4.11 -10.60 L -0.65 -10.60 L -4.89 10.60 L -8.35 10.60 Z M 4.89 -10.60 L 8.35 -10.60 L 4.11 10.60 L 0.65 10.60 Z M -9.62 -5.93 L 11.99 -5.93 L 11.29 -2.48 L -10.31 -2.48 Z M -11.29 2.48 L 10.31 2.48 L 9.62 5.93 L -11.99 5.93 Z';
     const DIAMOND_CUTOUT_PATH = 'M 34.40 5.40 C 34.65 11.15 36.25 12.75 42.80 13.80 C 36.25 14.85 34.65 16.45 34.40 22.20 C 34.15 16.45 32.55 14.85 26.00 13.80 C 32.55 12.75 34.15 11.15 34.40 5.40 Z';
-    const STAR_NO_CUTOUT_PATH = 'M 36.10 5.00 C 37.22 10.01 38.59 11.38 43.60 12.50 C 38.59 13.62 37.22 14.99 36.10 20.00 C 34.98 14.99 33.61 13.62 28.60 12.50 C 33.61 11.38 34.98 10.01 36.10 5.00 Z';
 
-    function buildPresetSvg(preset, stateMode) {
-      if (preset === 'closeX') {
-        const bg = stateMode === 'hover' ? '#9C2A3C' : stateMode === 'active' ? '#721B29' : '#26303D';
-        return `
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Assistent schließen">
-            <rect width="48" height="48" rx="9" fill="${bg}" />
-            <g transform="translate(24,24)" fill="#FFFFFF">
-              <rect x="-8.4" y="-1.7" width="16.8" height="3.4" transform="rotate(45)" />
-              <rect x="-8.4" y="-1.7" width="16.8" height="3.4" transform="rotate(-45)" />
-            </g>
-          </svg>
-        `;
-      }
+    const DEFAULT_GRAPHIC_LABEL = '15,0° Raute + Diamant (Aussparung)';
 
-      if (stateMode === 'disabled') {
-        return `
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="KI-Assistent nicht verfügbar">
-            <rect x="0.5" y="0.5" width="47" height="47" rx="9" fill="#E6E9EE" stroke="#CCD3DC" stroke-width="1" />
-            <path transform="translate(17.2,26.6)" fill="#7A8594" d="${RAUTE_15_PATH}" />
-            <path d="${DIAMOND_CUTOUT_PATH}" fill="none" stroke="#E6E9EE" stroke-width="4.2" stroke-linejoin="round" />
-            <path d="${DIAMOND_CUTOUT_PATH}" fill="#7A8594" />
-          </svg>
-        `;
-      }
-
-      let tileBg = '#26303D';
-      let diamondFill = '#E64C63';
-      if (preset === 'brandRed') {
-        tileBg = stateMode === 'active' ? '#721B29' : '#9C2A3C';
-        diamondFill = '#FFFFFF';
-      } else if (stateMode === 'hover') {
-        tileBg = '#9C2A3C';
-        diamondFill = '#FFFFFF';
-      } else if (stateMode === 'active') {
-        tileBg = '#721B29';
-        diamondFill = '#FFFFFF';
-      }
-
-      if (preset === 'diamond11') {
-        return `
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="11,3° Raute mit Diamant">
-            <rect width="48" height="48" rx="9" fill="${tileBg}" />
-            <path transform="translate(18.7,30.4) scale(1.15)" fill="#FFFFFF" d="${RAUTE_11_PATH}" />
-            <path d="M 33.90 5.20 C 35.27 11.35 36.95 13.03 43.10 14.40 C 36.95 15.77 35.27 17.45 33.90 23.60 C 32.53 17.45 30.85 15.77 24.70 14.40 C 30.85 13.03 32.53 11.35 33.90 5.20 Z" fill="none" stroke="${tileBg}" stroke-width="4.2" stroke-linejoin="round" />
-            <path d="M 33.90 5.20 C 35.27 11.35 36.95 13.03 43.10 14.40 C 36.95 15.77 35.27 17.45 33.90 23.60 C 32.53 17.45 30.85 15.77 24.70 14.40 C 30.85 13.03 32.53 11.35 33.90 5.20 Z" fill="${diamondFill}" />
-          </svg>
-        `;
-      }
-
-      if (preset === 'star15') {
-        return `
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="15,0° Raute mit Stern ohne Aussparung">
-            <rect width="48" height="48" rx="9" fill="${tileBg}" />
-            <path transform="translate(17.2,26.6)" fill="#FFFFFF" d="${RAUTE_15_PATH}" />
-            <path fill="${diamondFill}" d="${STAR_NO_CUTOUT_PATH}" />
-          </svg>
-        `;
-      }
-
-      // Standard: 15,0° Raute + Diamant mit Aussparung
+    function buildDefaultSvg() {
+      const tileBg = '#26303D';
+      const diamondFill = '#E64C63';
       return `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="15,0° Raute mit Diamant und Aussparung">
           <rect width="48" height="48" rx="9" fill="${tileBg}" />
@@ -695,10 +600,8 @@
     }
 
     const appState = {
-      preset: 'diamond15',
       customGraphicHtml: '',
       customGraphicLabel: '',
-      stateMode: 'auto',
       sizePx: 48,
       position: 'bottom-right',
       statusFilter: 'active',
@@ -777,19 +680,14 @@
 
       const graphicHtml = appState.customGraphicHtml
         ? appState.customGraphicHtml
-        : buildPresetSvg(appState.preset, appState.stateMode);
+        : buildDefaultSvg();
 
       btn.innerHTML = graphicHtml;
-      headerIcon.innerHTML = appState.customGraphicHtml
-        ? appState.customGraphicHtml
-        : buildPresetSvg(appState.preset, 'normal');
+      headerIcon.innerHTML = graphicHtml;
 
       btn.style.width = `${appState.sizePx}px`;
       btn.style.height = `${appState.sizePx}px`;
 
-      btn.classList.remove('mode-auto', 'mode-normal', 'mode-hover', 'mode-active', 'mode-disabled');
-      btn.classList.add(`mode-${appState.stateMode}`);
-      btn.disabled = appState.stateMode === 'disabled';
       btn.setAttribute('aria-expanded', String(appState.assistantOpen));
 
       // Position über der Startseite anpassen
@@ -816,15 +714,10 @@
         layer.style.right = appState.assistantOpen && window.innerWidth >= 640 ? '392px' : '20px';
       }
 
-      const presetLabel = document.getElementById('presetSelect').selectedOptions[0].text;
-      badge.textContent = appState.customGraphicLabel || presetLabel;
+      badge.textContent = appState.customGraphicLabel || DEFAULT_GRAPHIC_LABEL;
     }
 
     function setAssistantOpen(isOpen) {
-      if (isOpen && appState.stateMode === 'disabled') {
-        notify('Button steht aktuell auf „Nicht verfügbar“.');
-        return;
-      }
       appState.assistantOpen = isOpen;
       const win = document.getElementById('aiAssistantWindow');
       win.classList.toggle('hidden', !isOpen);
@@ -864,7 +757,7 @@
         return `In den aktiven Formularen gibt es insgesamt <strong>${totalPending} nicht abgegebene</strong> Einträge – u. a. bei <em>Abrechnung_Verpflegungsmehraufwendungen</em> (4), <em>Antrag auf Wiederzuweisung einer Professur</em> (4) und <em>Befangenheitserklärung Berufungsverfahren</em> (3).`;
       }
       if (q.includes('button') || q.includes('wirkung') || q.includes('grafik')) {
-        const label = appState.customGraphicLabel || document.getElementById('presetSelect').selectedOptions[0].text;
+        const label = appState.customGraphicLabel || DEFAULT_GRAPHIC_LABEL;
         return `Aktuell ist die Grafik <strong>${label}</strong> in <strong>${appState.sizePx} px</strong> an der Position <em>${document.getElementById('positionSelect').selectedOptions[0].text}</em> über der Startseite platziert.`;
       }
       return `Auf der Startseite sind aktuell <strong>${activeForms.length} aktive Formulare</strong> (inkl. <em>00 VORLAGE TT-Prof. N.N.</em>, <em>Annika - Demoverfahren Basisvariante DSTIP 1</em> und <em>Awarding and administration of doctoral scholarships</em>) sichtbar.`;
@@ -936,22 +829,7 @@
       notify('Eigener SVG-Code übernommen.');
     });
 
-    // Vorlage, Zustand, Größe, Position
-    document.getElementById('presetSelect').addEventListener('change', (e) => {
-      appState.customGraphicHtml = '';
-      appState.customGraphicLabel = '';
-      appState.preset = e.target.value;
-      renderMockupButtonAndPosition();
-    });
-
-    document.getElementById('stateSelect').addEventListener('change', (e) => {
-      appState.stateMode = e.target.value;
-      if (appState.stateMode === 'disabled' && appState.assistantOpen) {
-        setAssistantOpen(false);
-      }
-      renderMockupButtonAndPosition();
-    });
-
+    // Größe, Position
     document.querySelectorAll('.size-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         appState.sizePx = Number(btn.dataset.size);
@@ -972,7 +850,6 @@
 
     // KI-Button Klick öffnet/schließt Assistenten
     document.getElementById('aiMockupButton').addEventListener('click', () => {
-      if (appState.stateMode === 'disabled') return;
       setAssistantOpen(!appState.assistantOpen);
     });
 
