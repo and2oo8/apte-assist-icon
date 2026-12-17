@@ -27,6 +27,8 @@
                    'Segoe UI', Roboto, sans-serif;
     }
 
+    /* KI-BUTTON */
+
     .ai-mockup-btn {
       display: inline-flex;
       align-items: center;
@@ -36,6 +38,7 @@
       background: transparent;
       cursor: pointer;
       user-select: none;
+
       transition:
         transform 140ms ease,
         filter 140ms ease,
@@ -58,6 +61,67 @@
       transform: scale(0.95);
     }
 
+    /* ICON-AUSWAHL ALS BILDLEISTE */
+
+    .icon-choice {
+      width: 48px;
+      height: 48px;
+      padding: 5px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      background: #ffffff;
+      border: 2px solid #CBD5E1;
+      border-radius: 8px;
+
+      cursor: pointer;
+
+      transition:
+        border-color 140ms ease,
+        background-color 140ms ease,
+        transform 140ms ease;
+    }
+
+    .icon-choice img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .icon-choice:hover {
+      border-color: #9C2A3C;
+      background: #F7ECEE;
+      transform: translateY(-1px);
+    }
+
+    .icon-choice[aria-pressed="true"] {
+      border-color: #9C2A3C;
+      background: #F7ECEE;
+      box-shadow: 0 0 0 1px #9C2A3C;
+    }
+
+    .icon-choice:focus-visible {
+      outline: 2px solid #9C2A3C;
+      outline-offset: 3px;
+    }
+
+    /* ASSISTENTEN-ICON */
+
+    #assistantHeaderIcon svg,
+    #assistantHeaderIcon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* SCROLLBARS */
+
     .subtle-scroll::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -70,13 +134,6 @@
 
     .subtle-scroll::-webkit-scrollbar-track {
       background: transparent;
-    }
-
-    #assistantHeaderIcon img,
-    #assistantHeaderIcon svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
     }
   </style>
 </head>
@@ -130,7 +187,7 @@
                    rounded bg-[#F7ECEE] text-[#9C2A3C]
                    border border-[#E5C2C8] font-medium
                    truncate max-w-[260px]">
-            Icon5.svg
+            Icon1.svg
           </span>
 
           <span
@@ -145,33 +202,76 @@
         </div>
 
 
-        <!-- BUTTON-GRAFIK UND AKTIONEN -->
+        <!-- STEUERELEMENTE -->
 
         <div class="flex flex-wrap items-center gap-2">
 
-          <!-- ICON-AUSWAHL -->
+          <!-- ============================================== -->
+          <!-- DIREKTE ICON-AUSWAHL                           -->
+          <!-- ============================================== -->
 
           <div class="flex items-center gap-2">
 
-            <label
-              for="iconSelect"
+            <span
               class="text-xs font-semibold text-[#26303D] whitespace-nowrap">
               Buttongrafik:
-            </label>
+            </span>
 
-<select
-  id="iconSelect"
-  class="rounded-md bg-white border border-slate-300
-         text-[#26303D] px-3 py-1.5 text-xs font-medium
-         focus:outline-none focus:ring-2
-         focus:ring-[#9C2A3C]">
+            <div
+              id="iconSelectionBar"
+              role="group"
+              aria-label="Buttongrafik auswählen"
+              class="flex items-center gap-2">
 
-  <option value="Icon1.svg" selected>Icon1.svg</option>
-  <option value="Icon2.svg">Icon2.svg</option>
-  <option value="Icon3.svg">Icon3.svg</option>
-  <option value="Icon4.svg">Icon4.svg</option>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="Icon1.svg"
+                aria-label="Icon1 auswählen"
+                aria-pressed="true"
+                title="Icon1.svg">
 
-</select>
+                <img src="Icon1.svg" alt="" />
+
+              </button>
+
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="Icon2.svg"
+                aria-label="Icon2 auswählen"
+                aria-pressed="false"
+                title="Icon2.svg">
+
+                <img src="Icon2.svg" alt="" />
+
+              </button>
+
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="Icon3.svg"
+                aria-label="Icon3 auswählen"
+                aria-pressed="false"
+                title="Icon3.svg">
+
+                <img src="Icon3.svg" alt="" />
+
+              </button>
+
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="Icon4.svg"
+                aria-label="Icon4 auswählen"
+                aria-pressed="false"
+                title="Icon4.svg">
+
+                <img src="Icon4.svg" alt="" />
+
+              </button>
+
+            </div>
 
           </div>
 
@@ -196,6 +296,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+
             </svg>
 
             <span>SVG / Bild laden</span>
@@ -225,7 +326,7 @@
           </button>
 
 
-          <!-- STANDARDLOGO -->
+          <!-- STANDARDLOGO = ICON1 -->
 
           <button
             type="button"
@@ -327,6 +428,7 @@
           </button>
 
         </form>
+
       </div>
 
 
@@ -346,31 +448,40 @@
             class="inline-flex rounded-md bg-slate-100
                    border border-slate-300 p-0.5 w-full">
 
-            <button type="button" data-size="28"
+            <button
+              type="button"
+              data-size="28"
               class="size-btn flex-1 py-1 rounded text-xs font-semibold
                      text-[#26303D] hover:bg-white transition">
               28 px
             </button>
 
-            <button type="button" data-size="36"
+            <button
+              type="button"
+              data-size="36"
               class="size-btn flex-1 py-1 rounded text-xs font-semibold
                      text-[#26303D] hover:bg-white transition">
               36 px
             </button>
 
-            <button type="button" data-size="48"
+            <button
+              type="button"
+              data-size="48"
               class="size-btn flex-1 py-1 rounded text-xs font-semibold
-                     bg-[#9C2A3C] text-white transition">
+                     text-[#26303D] hover:bg-white transition">
               48 px
             </button>
 
-            <button type="button" data-size="64"
+            <button
+              type="button"
+              data-size="64"
               class="size-btn flex-1 py-1 rounded text-xs font-semibold
-                     text-[#26303D] hover:bg-white transition">
+                     bg-[#9C2A3C] text-white transition">
               64 px
             </button>
 
           </div>
+
         </div>
 
 
@@ -408,9 +519,11 @@
           </select>
 
         </div>
+
       </div>
 
     </div>
+
   </header>
 
 
@@ -448,7 +561,9 @@
               <path d="M -11.30 3.21 L 9.58 3.21 L 8.67 6.63 L -12.22 6.63 Z" />
 
             </g>
+
           </svg>
+
         </div>
 
 
@@ -597,6 +712,7 @@
         </button>
 
       </div>
+
     </nav>
 
 
@@ -760,6 +876,7 @@
             </li>
 
           </ul>
+
         </div>
 
 
@@ -1300,11 +1417,15 @@
       </div>
 
       <p class="text-xs text-slate-600 mb-3">
+
         Füge ein
+
         <code class="bg-slate-100 px-1.5 py-0.5 rounded">
           &lt;svg ...&gt;...&lt;/svg&gt;
         </code>
+
         ein, um die Button-Grafik direkt über der Startseite auszutauschen.
+
       </p>
 
       <textarea
@@ -1313,8 +1434,7 @@
         placeholder='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">...</svg>'
         class="w-full rounded-lg border border-slate-300
                p-3 font-mono text-xs text-slate-800
-               focus:outline-none focus:border-[#9C2A3C]">
-      </textarea>
+               focus:outline-none focus:border-[#9C2A3C]"></textarea>
 
       <div class="mt-4 flex justify-end gap-2">
 
@@ -1350,49 +1470,19 @@
   <script>
 
     // ======================================================
-    // STANDARDLOGO
-    // ======================================================
-
-    const STANDARD_LOGO_SVG = `
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewBox="0 0 141 141"
-           width="141"
-           height="141">
-
-        <rect
-          width="141"
-          height="141"
-          rx="26"
-          fill="#343f53"/>
-
-        <g
-          fill="none"
-          stroke="#ffffff"
-          stroke-width="8"
-          stroke-linecap="square">
-
-          <path d="M45 28 L25 113"/>
-          <path d="M88 28 L68 113"/>
-          <path d="M39 52 H105"/>
-          <path d="M31 88 H97"/>
-
-        </g>
-
-        <path
-          d="M112 9 L117 26 L134 31 L117 36 L112 53 L107 36 L90 31 L107 26 Z"
-          fill="#ffffff"/>
-
-      </svg>
-    `;
-
-
-    // ======================================================
     // KONSTANTEN
     // ======================================================
 
+    const DEFAULT_ICON = 'Icon1.svg';
+
     const DEFAULT_ASSISTANT_NAME = 'APTE-NG KI-Assistent';
 
-    const DEFAULT_ICON = 'Icon1.svg';
+    const ALLOWED_ICONS = [
+      'Icon1.svg',
+      'Icon2.svg',
+      'Icon3.svg',
+      'Icon4.svg'
+    ];
 
 
     // ======================================================
@@ -1482,14 +1572,12 @@
 
     const appState = {
 
-      // ICON5 IST DIE STANDARDGRAFIK
-
       customGraphicHtml:
-        '<img src="Icon5.svg" alt="Icon5.svg" />',
+        '<img src="Icon1.svg" alt="Icon1.svg" />',
 
-      customGraphicLabel: 'Icon5.svg',
+      customGraphicLabel: 'Icon1.svg',
 
-      sizePx: 48,
+      sizePx: 64,
 
       position: 'bottom-right',
 
@@ -1821,14 +1909,12 @@
 
       const graphicHtml =
         appState.customGraphicHtml ||
-        STANDARD_LOGO_SVG;
+        `<img src="${DEFAULT_ICON}" alt="${DEFAULT_ICON}" />`;
 
 
-      // BUTTON-GRAFIK
+      // GRAFIKEN
 
       btn.innerHTML = graphicHtml;
-
-      // GLEICHE GRAFIK IM ASSISTENTENFENSTER
 
       headerIcon.innerHTML = graphicHtml;
 
@@ -1910,53 +1996,91 @@
       }
 
 
-      // AKTUELLE GRAFIK ANZEIGEN
-
       badge.textContent =
         appState.customGraphicLabel ||
-        'Standardlogo';
+        DEFAULT_ICON;
 
     }
 
 
     // ======================================================
-    // ICON-AUSWAHL
+    // ICON-AUSWAHL ALS BILDLEISTE
     // ======================================================
 
-    const iconSelect =
-      document.getElementById('iconSelect');
+    function updateIconSelection(filename) {
+
+      document.querySelectorAll(
+        '.icon-choice'
+      ).forEach(button => {
+
+        const isSelected =
+          button.dataset.icon === filename;
+
+        button.setAttribute(
+          'aria-pressed',
+          String(isSelected)
+        );
+
+      });
+
+    }
 
 
- function selectIcon(filename) {
+    function selectIcon(filename, showToast = true) {
 
-  const allowedIcons = [
-    'Icon1.svg',
-    'Icon2.svg',
-    'Icon3.svg',
-    'Icon4.svg'
-  ];
+      if (!ALLOWED_ICONS.includes(filename)) {
 
-  if (!allowedIcons.includes(filename)) {
-    notify('Ungültige Buttongrafik.');
-    return;
-  }
+        notify('Ungültige Buttongrafik.');
 
-  appState.customGraphicHtml =
-    `<img src="${filename}" alt="${filename}" />`;
+        return;
 
-  appState.customGraphicLabel = filename;
-
-  iconSelect.value = filename;
-
-  renderMockupButtonAndPosition();
-
-  notify(`Buttongrafik „${filename}“ ausgewählt.`);
-}
+      }
 
 
-    iconSelect.addEventListener('change', (event) => {
+      appState.customGraphicHtml =
+        `<img src="${filename}" alt="${filename}" />`;
 
-      selectIcon(event.target.value);
+      appState.customGraphicLabel = filename;
+
+      updateIconSelection(filename);
+
+      renderMockupButtonAndPosition();
+
+      if (showToast) {
+
+        notify(`Buttongrafik „${filename}“ ausgewählt.`);
+
+      }
+
+    }
+
+
+    // KLICK AUF EINES DER VIER ICONS
+
+    document.querySelectorAll(
+      '.icon-choice'
+    ).forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        selectIcon(button.dataset.icon);
+
+      });
+
+    });
+
+
+    // ======================================================
+    // STANDARDLOGO = ICON1
+    // ======================================================
+
+    document.getElementById(
+      'resetDefaultGraphicBtn'
+    ).addEventListener('click', () => {
+
+      selectIcon(DEFAULT_ICON, false);
+
+      notify('Standardlogo Icon1.svg wiederhergestellt.');
 
     });
 
@@ -1994,7 +2118,7 @@
             appState.customGraphicLabel =
               `SVG: ${file.name}`;
 
-            iconSelect.value = '';
+            updateIconSelection(null);
 
             renderMockupButtonAndPosition();
 
@@ -2019,7 +2143,7 @@
         appState.customGraphicLabel =
           `Bild: ${file.name}`;
 
-        iconSelect.value = '';
+        updateIconSelection(null);
 
         renderMockupButtonAndPosition();
 
@@ -2032,21 +2156,6 @@
       e.target.value = '';
 
     });
-
-
-    // ======================================================
-    // STANDARDLOGO WIEDERHERSTELLEN
-    // ======================================================
-
-document.getElementById(
-  'resetDefaultGraphicBtn'
-).addEventListener('click', () => {
-
-  selectIcon('Icon1.svg');
-
-  notify('Standardlogo Icon1.svg wiederhergestellt.');
-
-});
 
 
     // ======================================================
@@ -2117,7 +2226,7 @@ document.getElementById(
       appState.customGraphicLabel =
         'Eigener SVG-Code';
 
-      iconSelect.value = '';
+      updateIconSelection(null);
 
       renderMockupButtonAndPosition();
 
@@ -2245,7 +2354,7 @@ document.getElementById(
 
 
     // ======================================================
-    // UMBENENNEN
+    // ASSISTENT UMBENENNEN
     // ======================================================
 
     document.getElementById(
@@ -2477,7 +2586,7 @@ document.getElementById(
 
         const label =
           appState.customGraphicLabel ||
-          'Standardlogo';
+          DEFAULT_ICON;
 
         const positionText =
           document.getElementById(
@@ -2842,14 +2951,22 @@ document.getElementById(
 
     function initializeApp() {
 
-      // ICON5 ALS STANDARD AUSWÄHLEN
-
-      iconSelect.value = DEFAULT_ICON;
+      // STANDARDGRAFIK: ICON1
 
       appState.customGraphicHtml =
         `<img src="${DEFAULT_ICON}" alt="${DEFAULT_ICON}" />`;
 
       appState.customGraphicLabel = DEFAULT_ICON;
+
+
+      // STANDARDGRÖSSE: 64 PX
+
+      appState.sizePx = 64;
+
+
+      // ICON1 IN DER AUSWAHL HERVORHEBEN
+
+      updateIconSelection(DEFAULT_ICON);
 
 
       // ASSISTENTENNAME
