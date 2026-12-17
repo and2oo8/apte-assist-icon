@@ -23,7 +23,6 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    /* KI-Button Basis und Zustandssimulation */
     .ai-mockup-btn {
       display: inline-flex;
       align-items: center;
@@ -44,15 +43,13 @@
       display: block;
     }
 
-    /* Auto-Zustand über echte CSS-Pseudoklassen */
-    .ai-mockup-btn:hover {
+    .ai-mockup-btn.mode-auto:hover {
       transform: translateY(-1px) scale(1.03);
     }
-    .ai-mockup-btn:active {
+    .ai-mockup-btn.mode-auto:active {
       transform: scale(0.95);
     }
 
-    /* Custom Scrollbar für die simulierte Startseite und den Chat */
     .subtle-scroll::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -68,7 +65,6 @@
 </head>
 <body class="bg-slate-200 text-slate-900 antialiased min-h-screen flex flex-col">
 
-  <!-- Toast-Benachrichtigung (kein alert) -->
   <div id="toast" role="status" aria-live="polite"
        class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none transition-all duration-200 z-50 bg-[#26303D] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-xl border border-white/10">
   </div>
@@ -77,7 +73,6 @@
   <header aria-label="Steuerleiste für KI-Button-Grafik"
           class="bg-[#1F2732] text-white border-b border-slate-700 px-3 sm:px-5 py-3 shadow-md z-40">
     <div class="max-w-[1440px] mx-auto flex flex-col gap-2.5">
-      <!-- Obere Zeile: Titel + Datei-Upload + SVG-Code einfügen -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="px-2 py-0.5 rounded bg-[#9C2A3C] text-white text-[11px] font-bold tracking-wider uppercase shrink-0">
@@ -88,7 +83,7 @@
           </span>
           <span id="currentGraphicBadge"
                 class="hidden md:inline-block text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-200 truncate max-w-[260px]">
-            15,0° Raute + Diamant (Aussparung)
+            Standardlogo
           </span>
         </div>
 
@@ -107,6 +102,11 @@
             <span>SVG-Code einfügen</span>
           </button>
 
+          <button type="button" id="resetDefaultGraphicBtn"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition">
+            <span>Standardlogo</span>
+          </button>
+
           <button type="button" id="togglePanelBtn"
                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white text-[#26303D] hover:bg-slate-100 text-xs font-bold transition">
             <span id="togglePanelLabel">Assistent öffnen</span>
@@ -114,7 +114,7 @@
         </div>
       </div>
 
-      <!-- Untere Zeile: Größe und Position -->
+      <!-- Untere Zeile: Nur Größe und Position -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-white/10 text-xs">
         <div class="flex items-center gap-2">
           <span class="text-slate-300 font-medium shrink-0">Größe:</span>
@@ -144,13 +144,11 @@
     </div>
   </header>
 
-  <!-- BASIS: ECHTE APTE-NG-STARTSEITE MIT DARÜBER GELEGTER KI-MOCKUP-EBENE -->
+  <!-- BASIS: APTE-NG-STARTSEITE MIT DARÜBER GELEGTER KI-MOCKUP-EBENE -->
   <main class="flex-1 flex flex-col relative overflow-hidden">
-    <!-- Dunkelrote Topbar (#9C2A3C) -->
     <nav aria-label="Obere APTE-NG Navigation"
          class="h-14 bg-[#9C2A3C] text-white flex items-center justify-between px-3 sm:px-5 shadow-sm shrink-0">
       <div class="flex items-center gap-4 sm:gap-6 h-full">
-        <!-- Linkes Rauten-Emblem -->
         <div class="w-9 h-9 rounded-full bg-white/95 flex items-center justify-center shrink-0" title="valucon / APTE-NG">
           <svg viewBox="0 0 36 36" class="w-6 h-6" aria-hidden="true">
             <g transform="translate(13.2,19.8) scale(0.75)" fill="#9C2A3C">
@@ -204,7 +202,6 @@
           <span>Formulare ausfüllen</span>
         </button>
 
-        <!-- Nutzer-Badge -->
         <button type="button" id="userProfileBtn"
                 class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/60 hover:bg-white/10 text-white text-xs font-medium transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -225,9 +222,7 @@
       </div>
     </nav>
 
-    <!-- Unterbereich: Linke Navigation + Inhaltsbereich + Darüber liegender KI-Mockup -->
     <div class="flex-1 flex relative overflow-hidden min-h-[620px]">
-      <!-- Linke Navigation -->
       <aside aria-label="Hauptnavigation"
              class="w-44 sm:w-52 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 select-none">
         <div class="pt-3">
@@ -313,9 +308,7 @@
         </div>
       </aside>
 
-      <!-- Haupt-Inhaltsfläche der APTE-NG-Startseite -->
       <section class="flex-1 bg-[#F9F9FA] overflow-y-auto subtle-scroll min-w-0">
-        <!-- Oberste Tab-Leiste -->
         <div class="bg-white border-b border-slate-200 px-4 sm:px-6 pt-2 flex flex-wrap gap-1">
           <button type="button" data-main-tab="Meine Formulare"
                   class="main-tab-btn px-4 py-2.5 rounded-t-md bg-[#8C1D40] text-white text-xs sm:text-sm font-semibold">
@@ -339,13 +332,11 @@
           </button>
         </div>
 
-        <!-- Inhaltsbereich "Meine Formulare" -->
         <div class="p-4 sm:p-6">
           <h1 id="sectionHeading" class="text-lg sm:text-xl font-bold text-slate-900 mb-4">
             Meine Formulare
           </h1>
 
-          <!-- Suchfelder + Reset-Icon -->
           <div class="flex flex-wrap items-center gap-3 mb-4">
             <div class="relative w-full sm:w-64">
               <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -371,7 +362,6 @@
             </button>
           </div>
 
-          <!-- Filter-Tabs: Alle / Aktiv / Abgeschlossen -->
           <div class="flex items-center gap-1 border-b border-slate-200 mb-3">
             <button type="button" data-status-filter="all"
                     class="status-filter-btn px-5 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-t transition">
@@ -387,7 +377,6 @@
             </button>
           </div>
 
-          <!-- Formular-Tabelle -->
           <div class="bg-white border border-slate-200/80 rounded-md overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
@@ -405,25 +394,22 @@
         </div>
       </section>
 
-      <!-- DARÜBER LIEGENDER KI-BUTTON (positionierbar über dem Screenshot) -->
       <div id="aiButtonLayer"
            class="fixed sm:absolute bottom-5 right-5 z-20 transition-all duration-200">
         <button type="button" id="aiMockupButton"
-                class="ai-mockup-btn"
+                class="ai-mockup-btn mode-auto"
                 aria-expanded="false"
                 aria-controls="aiAssistantWindow"
                 aria-label="KI-Assistent öffnen">
         </button>
       </div>
 
-      <!-- AUFKLAPPBARES KI-ASSISTENT-FENSTER -->
       <aside id="aiAssistantWindow"
              aria-label="KI-Assistent"
              class="fixed sm:absolute top-3 right-3 bottom-3 w-[calc(100%-1.5rem)] sm:w-[370px] bg-white border border-slate-300 rounded-xl shadow-2xl flex flex-col overflow-hidden z-30 hidden">
-        <!-- Kopfbereich des Assistenten -->
         <div class="bg-[#26303D] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span id="assistantHeaderIcon" class="w-7 h-7 rounded-md bg-white/10 flex items-center justify-center shrink-0"></span>
+            <span id="assistantHeaderIcon" class="w-7 h-7 rounded-md bg-white/10 flex items-center justify-center shrink-0 overflow-hidden"></span>
             <div class="min-w-0">
               <div class="text-sm font-bold leading-tight truncate">APTE-NG KI-Assistent</div>
               <div class="text-[11px] text-slate-300 truncate">Kontext: Startseite · Meine Formulare</div>
@@ -442,7 +428,6 @@
           </div>
         </div>
 
-        <!-- Schnellfragen zu den sichtbaren Formularen -->
         <div class="px-3 py-2 bg-[#F7ECEE] border-b border-[#E5C2C8] flex flex-wrap gap-1.5 shrink-0">
           <button type="button" data-quick-q="Welche Formulare sind aktuell offen zum Ausfüllen oder in Prüfung?"
                   class="quick-q-btn px-2.5 py-1 rounded-full bg-white hover:bg-[#FDF6F7] text-[#9C2A3C] border border-[#DFBAC1] text-[11px] font-semibold transition">
@@ -458,14 +443,12 @@
           </button>
         </div>
 
-        <!-- Chat-Verlauf -->
         <div id="assistantChatBody" class="flex-1 p-3.5 overflow-y-auto subtle-scroll space-y-2.5 text-xs sm:text-sm bg-slate-50/70">
           <div class="bg-white border border-slate-200 rounded-xl rounded-tl-sm p-3 text-slate-700 shadow-2xs">
             Hallo <strong>Andreas Neinert</strong>! Ich sehe die aktuelle Formularliste auf der APTE-NG-Startseite. Frag mich nach bestimmten Formularen, Statuswerten oder offenen Rückläufen.
           </div>
         </div>
 
-        <!-- Eingabezeile -->
         <form id="assistantChatForm" class="p-3 bg-white border-t border-slate-200 shrink-0">
           <div class="flex gap-2">
             <input id="assistantChatInput" type="text"
@@ -481,7 +464,6 @@
     </div>
   </main>
 
-  <!-- MODAL FÜR EIGENEN SVG-CODE -->
   <div id="svgCodeModal" role="dialog" aria-modal="true" aria-labelledby="svgCodeModalHeading"
        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4">
     <div class="bg-white border border-slate-200 rounded-xl shadow-2xl max-w-lg w-full p-5">
@@ -490,7 +472,7 @@
         <button type="button" id="closeSvgModalBtn" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">×</button>
       </div>
       <p class="text-xs text-slate-600 mb-3">
-        Füge ein <code class="bg-slate-100 px-1.5 py-0.5 rounded">&lt;svg viewBox="0 0 48 48" ...&gt;...&lt;/svg&gt;</code> ein, um die Button-Grafik direkt über dem Screenshot auszutauschen.
+        Füge ein <code class="bg-slate-100 px-1.5 py-0.5 rounded">&lt;svg ...&gt;...&lt;/svg&gt;</code> ein, um die Button-Grafik direkt über der Startseite auszutauschen.
       </p>
       <textarea id="svgCodeInput" rows="7" placeholder='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">...</svg>'
                 class="w-full rounded-lg border border-slate-300 p-3 font-mono text-xs text-slate-800 focus:outline-none focus:border-[#9C2A3C]"></textarea>
@@ -508,9 +490,9 @@
   </div>
 
   <script>
-    /**
-     * Formulare aus der APTE-NG-Startseite als Grundlage für Filter, Suche und KI-Assistent-Antworten.
-     */
+    const STANDARD_LOGO_SVG = `<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="141px" zoomAndPan="magnify" viewBox="24 52 141 141" height="141px" preserveAspectRatio="xMidYMid meet" version="1.0"><defs><g/><clipPath id="c341c721b5"><path d="M 0.0820312 0 L 164.917969 0 L 164.917969 255.5 L 0.0820312 255.5 Z M 0.0820312 0 " clip-rule="nonzero"/></clipPath><clipPath id="1d67f01cac"><path d="M 24.324219 52.242188 L 163.917969 52.242188 L 163.917969 191.835938 L 24.324219 191.835938 Z M 24.324219 52.242188 " clip-rule="nonzero"/></clipPath><clipPath id="4d6296d33b"><path d="M 50.550781 52.242188 L 137.691406 52.242188 C 144.648438 52.242188 151.316406 55.003906 156.234375 59.921875 C 161.152344 64.839844 163.917969 71.511719 163.917969 78.46875 L 163.917969 165.609375 C 163.917969 172.566406 161.152344 179.234375 156.234375 184.152344 C 151.316406 189.070312 144.648438 191.835938 137.691406 191.835938 L 50.550781 191.835938 C 43.59375 191.835938 36.925781 189.070312 32.007812 184.152344 C 27.089844 179.234375 24.324219 172.566406 24.324219 165.609375 L 24.324219 78.46875 C 24.324219 71.511719 27.089844 64.839844 32.007812 59.921875 C 36.925781 55.003906 43.59375 52.242188 50.550781 52.242188 Z M 50.550781 52.242188 " clip-rule="nonzero"/></clipPath><clipPath id="ed4b598191"><path d="M 0.324219 0.242188 L 139.917969 0.242188 L 139.917969 139.835938 L 0.324219 139.835938 Z M 0.324219 0.242188 " clip-rule="nonzero"/></clipPath><clipPath id="bf5e4132fd"><path d="M 26.550781 0.242188 L 113.691406 0.242188 C 120.648438 0.242188 127.316406 3.003906 132.234375 7.921875 C 137.152344 12.839844 139.917969 19.511719 139.917969 26.46875 L 139.917969 113.609375 C 139.917969 120.566406 137.152344 127.234375 132.234375 132.152344 C 127.316406 137.070312 120.648438 139.835938 113.691406 139.835938 L 26.550781 139.835938 C 19.59375 139.835938 12.925781 137.070312 8.007812 132.152344 C 3.089844 127.234375 0.324219 120.566406 0.324219 113.609375 L 0.324219 26.46875 C 0.324219 19.511719 3.089844 12.839844 8.007812 7.921875 C 12.925781 3.003906 19.59375 0.242188 26.550781 0.242188 Z M 26.550781 0.242188 " clip-rule="nonzero"/></clipPath><clipPath id="a7693262a7"><rect x="0" width="140" y="0" height="140"/></clipPath><clipPath id="4b5ce38d29"><rect x="0" width="89" y="0" height="166"/></clipPath><clipPath id="66a8ac49a2"><path d="M 104.417969 59.949219 L 158.570312 59.949219 L 158.570312 114.542969 L 104.417969 114.542969 Z M 104.417969 59.949219 " clip-rule="nonzero"/></clipPath><clipPath id="86095ce15c"><path d="M 131.914062 60.277344 L 137.503906 79.34375 C 137.765625 80.230469 138.460938 80.929688 139.347656 81.191406 L 158.246094 86.824219 C 158.433594 86.878906 158.5625 87.050781 158.5625 87.246094 C 158.5625 87.441406 158.433594 87.617188 158.246094 87.671875 L 139.347656 93.300781 C 138.460938 93.566406 137.765625 94.261719 137.503906 95.152344 L 131.914062 114.21875 C 131.859375 114.402344 131.6875 114.53125 131.496094 114.53125 C 131.300781 114.53125 131.128906 114.402344 131.074219 114.21875 L 125.484375 95.152344 C 125.222656 94.261719 124.53125 93.566406 123.640625 93.300781 L 104.742188 87.671875 C 104.554688 87.617188 104.425781 87.441406 104.425781 87.246094 C 104.425781 87.050781 104.554688 86.878906 104.742188 86.824219 L 123.640625 81.191406 C 124.53125 80.929688 125.222656 80.230469 125.484375 79.34375 L 131.074219 60.277344 C 131.128906 60.089844 131.300781 59.964844 131.496094 59.964844 C 131.6875 59.964844 131.859375 60.089844 131.914062 60.277344 Z M 131.914062 60.277344 " clip-rule="nonzero"/></clipPath><clipPath id="7406f01ba8"><path d="M 0.417969 0.949219 L 54.566406 0.949219 L 54.566406 55.542969 L 0.417969 55.542969 Z M 0.417969 0.949219 " clip-rule="nonzero"/></clipPath><clipPath id="2194a222cd"><path d="M 27.914062 1.277344 L 33.503906 20.34375 C 33.765625 21.230469 34.460938 21.929688 35.347656 22.191406 L 54.246094 27.824219 C 54.433594 27.878906 54.5625 28.050781 54.5625 28.246094 C 54.5625 28.441406 54.433594 28.617188 54.246094 28.671875 L 35.347656 34.300781 C 34.460938 34.566406 33.765625 35.261719 33.503906 36.152344 L 27.914062 55.21875 C 27.859375 55.402344 27.6875 55.53125 27.496094 55.53125 C 27.300781 55.53125 27.128906 55.402344 27.074219 55.21875 L 21.484375 36.152344 C 21.222656 35.261719 20.53125 34.566406 19.640625 34.300781 L 0.742188 28.671875 C 0.554688 28.617188 0.425781 28.441406 0.425781 28.246094 C 0.425781 28.050781 0.554688 27.878906 0.742188 27.824219 L 19.640625 22.191406 C 20.53125 21.929688 21.222656 21.230469 21.484375 20.34375 L 27.074219 1.277344 C 27.128906 1.089844 27.300781 0.964844 27.496094 0.964844 C 27.6875 0.964844 27.859375 1.089844 27.914062 1.277344 Z M 27.914062 1.277344 " clip-rule="nonzero"/></clipPath><clipPath id="b34d49876e"><rect x="0" width="55" y="0" height="56"/></clipPath></defs><g clip-path="url(#c341c721b5)"><path fill="#ffffff" d="M 0.0820312 0 L 164.917969 0 L 164.917969 255.5 L 0.0820312 255.5 Z M 0.0820312 0 " fill-opacity="1" fill-rule="nonzero"/></g><g clip-path="url(#1d67f01cac)"><g clip-path="url(#4d6296d33b)"><g transform="matrix(1, 0, 0, 1, 24, 52)"><g clip-path="url(#a7693262a7)"><g clip-path="url(#ed4b598191)"><g clip-path="url(#bf5e4132fd)"><path fill="#343f53" d="M 0.324219 0.242188 L 139.917969 0.242188 L 139.917969 139.835938 L 0.324219 139.835938 Z M 0.324219 0.242188 " fill-opacity="1" fill-rule="nonzero"/></g></g></g></g></g></g><g transform="matrix(1, 0, 0, 1, 45, 44)"><g clip-path="url(#4b5ce38d29)"><g fill="#ffffff" fill-opacity="1"><g transform="translate(0.713121, 132.372314)"><g><path d="M 46.671875 0 L 67.984375 -99.5 L 78.0625 -99.5 L 56.765625 0 Z M 2.875 -27.515625 L 5.015625 -37.390625 L 79.46875 -37.390625 L 77.203125 -27.515625 Z M 11.6875 0 L 33.125 -99.5 L 43.078125 -99.5 L 21.765625 0 Z M 10.421875 -61.96875 L 12.546875 -71.984375 L 87.015625 -71.984375 L 84.8125 -61.96875 Z M 10.421875 -61.96875 "/></g></g></g></g></g><g clip-path="url(#66a8ac49a2)"><g clip-path="url(#86095ce15c)"><g transform="matrix(1, 0, 0, 1, 104, 59)"><g clip-path="url(#b34d49876e)"><g clip-path="url(#7406f01ba8)"><g clip-path="url(#2194a222cd)"><g transform="matrix(0.239643, 0, 0, 0.239643, -0.902289, -0.150042)"><image x="0" y="0" width="237" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAO0AAADtCAIAAADcL2XYAAAABmJLR0QA/wD/AP+gvaeTAAAC9ElEQVR4nO3SQZKCMAAAweAn/f9LsgctF1wMXneq+wQhBkNmm/f7GNscY4xtjm2MMZ8Xz9v9+N+Zv9fz/elu2u3D+OEnj9vli14jJ0/fp83DzC8WPH/12WdZ7WWO28n4PP1oX+zi6un+jy32eFhwdVKvXVws+DrZxXntN7s+qeMuLhY8Pa/HR4f/TccU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVOgYwp0TIGOKdAxBTqmQMcU6JgCHVPwA6PRe7YJT3zMAAAAAElFTkSuQmCC" height="237" preserveAspectRatio="xMidYMid meet"/></g></g></g></g></g></g></g></svg>`;
+
     const APTE_FORMS = [
       {
         name: '00 VORLAGE TT-Prof. N.N. (EN; = form heading internal)',
@@ -578,27 +560,6 @@
       }
     ];
 
-    /**
-     * Standard-SVG für den KI-Button (15,0° Raute + Diamant mit Aussparung).
-     */
-    const RAUTE_15_PATH = 'M -1.10 -15.84 L 1.79 -15.84 L -6.70 15.84 L -9.59 15.84 Z M 6.70 -15.84 L 9.59 -15.84 L 1.10 15.84 L -1.79 15.84 Z M -8.67 -6.63 L 12.22 -6.63 L 11.30 -3.21 L -9.58 -3.21 Z M -11.30 3.21 L 9.58 3.21 L 8.67 6.63 L -12.22 6.63 Z';
-    const DIAMOND_CUTOUT_PATH = 'M 34.40 5.40 C 34.65 11.15 36.25 12.75 42.80 13.80 C 36.25 14.85 34.65 16.45 34.40 22.20 C 34.15 16.45 32.55 14.85 26.00 13.80 C 32.55 12.75 34.15 11.15 34.40 5.40 Z';
-
-    const DEFAULT_GRAPHIC_LABEL = '15,0° Raute + Diamant (Aussparung)';
-
-    function buildDefaultSvg() {
-      const tileBg = '#26303D';
-      const diamondFill = '#E64C63';
-      return `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="15,0° Raute mit Diamant und Aussparung">
-          <rect width="48" height="48" rx="9" fill="${tileBg}" />
-          <path transform="translate(17.2,26.6)" fill="#FFFFFF" d="${RAUTE_15_PATH}" />
-          <path d="${DIAMOND_CUTOUT_PATH}" fill="none" stroke="${tileBg}" stroke-width="4.2" stroke-linejoin="round" />
-          <path d="${DIAMOND_CUTOUT_PATH}" fill="${diamondFill}" />
-        </svg>
-      `;
-    }
-
     const appState = {
       customGraphicHtml: '',
       customGraphicLabel: '',
@@ -624,7 +585,6 @@
     }
 
     function getStatusBadgeHtml(statusText) {
-      // Farblich angelehnt an die Status-Tags im Screenshot (zart-rosé / altrosa)
       const isLong = statusText.length > 22;
       return `
         <span class="inline-block bg-[#E4C2C9] text-[#5B2E38] text-xs font-medium px-2.5 ${isLong ? 'py-1.5 leading-snug max-w-[190px]' : 'py-1'} rounded-[3px]">
@@ -678,19 +638,15 @@
       const badge = document.getElementById('currentGraphicBadge');
       const headerIcon = document.getElementById('assistantHeaderIcon');
 
-      const graphicHtml = appState.customGraphicHtml
-        ? appState.customGraphicHtml
-        : buildDefaultSvg();
+      const graphicHtml = appState.customGraphicHtml || STANDARD_LOGO_SVG;
 
       btn.innerHTML = graphicHtml;
       headerIcon.innerHTML = graphicHtml;
 
       btn.style.width = `${appState.sizePx}px`;
       btn.style.height = `${appState.sizePx}px`;
-
       btn.setAttribute('aria-expanded', String(appState.assistantOpen));
 
-      // Position über der Startseite anpassen
       layer.classList.remove('bottom-5', 'right-5', 'left-1/2', '-translate-x-1/2', 'top-5', 'left-4');
       layer.style.right = '';
       layer.style.left = '';
@@ -709,12 +665,11 @@
         layer.style.bottom = '20px';
         layer.style.left = '16px';
       } else {
-        // bottom-right (Standard)
         layer.style.bottom = '20px';
         layer.style.right = appState.assistantOpen && window.innerWidth >= 640 ? '392px' : '20px';
       }
 
-      badge.textContent = appState.customGraphicLabel || DEFAULT_GRAPHIC_LABEL;
+      badge.textContent = appState.customGraphicLabel || 'Standardlogo';
     }
 
     function setAssistantOpen(isOpen) {
@@ -757,7 +712,7 @@
         return `In den aktiven Formularen gibt es insgesamt <strong>${totalPending} nicht abgegebene</strong> Einträge – u. a. bei <em>Abrechnung_Verpflegungsmehraufwendungen</em> (4), <em>Antrag auf Wiederzuweisung einer Professur</em> (4) und <em>Befangenheitserklärung Berufungsverfahren</em> (3).`;
       }
       if (q.includes('button') || q.includes('wirkung') || q.includes('grafik')) {
-        const label = appState.customGraphicLabel || DEFAULT_GRAPHIC_LABEL;
+        const label = appState.customGraphicLabel || 'Standardlogo';
         return `Aktuell ist die Grafik <strong>${label}</strong> in <strong>${appState.sizePx} px</strong> an der Position <em>${document.getElementById('positionSelect').selectedOptions[0].text}</em> über der Startseite platziert.`;
       }
       return `Auf der Startseite sind aktuell <strong>${activeForms.length} aktive Formulare</strong> (inkl. <em>00 VORLAGE TT-Prof. N.N.</em>, <em>Annika - Demoverfahren Basisvariante DSTIP 1</em> und <em>Awarding and administration of doctoral scholarships</em>) sichtbar.`;
@@ -773,7 +728,6 @@
       }, 220);
     }
 
-    // Datei-Upload für SVG / Bild
     document.getElementById('graphicFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -800,7 +754,13 @@
       e.target.value = '';
     });
 
-    // SVG-Code-Modal
+    document.getElementById('resetDefaultGraphicBtn').addEventListener('click', () => {
+      appState.customGraphicHtml = '';
+      appState.customGraphicLabel = '';
+      renderMockupButtonAndPosition();
+      notify('Standardlogo wiederhergestellt.');
+    });
+
     const svgModal = document.getElementById('svgCodeModal');
     document.getElementById('openSvgCodeModalBtn').addEventListener('click', () => {
       svgModal.classList.remove('hidden');
@@ -829,7 +789,6 @@
       notify('Eigener SVG-Code übernommen.');
     });
 
-    // Größe, Position
     document.querySelectorAll('.size-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         appState.sizePx = Number(btn.dataset.size);
@@ -848,7 +807,6 @@
       renderMockupButtonAndPosition();
     });
 
-    // KI-Button Klick öffnet/schließt Assistenten
     document.getElementById('aiMockupButton').addEventListener('click', () => {
       setAssistantOpen(!appState.assistantOpen);
     });
@@ -876,7 +834,6 @@
       input.value = '';
     });
 
-    // Startseiten-Navigation, Tabs, Suche & Filter
     document.querySelectorAll('.left-nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.left-nav-btn').forEach(b => {
