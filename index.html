@@ -409,7 +409,7 @@
       </div>
 
 
-      <!-- ZEILE 2: 24 ICONS (MAX. 16 PRO ZEILE) + GRÖSSE + POSITION -->
+      <!-- ZEILE 2: 28 ICONS (MAX. 16 PRO ZEILE) + GRÖSSE + POSITION -->
       <div
         class="flex flex-wrap items-start justify-between gap-3
                pt-1.5 border-t border-slate-200 text-xs">
@@ -695,6 +695,50 @@
                 <img src="24_valucon_doppelring_stern_links_bling.svg" alt="valucon Doppelring KI-Stern links Bling" />
 
               </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="25_valucon_rot_stern_links_gemini.svg"
+                aria-label="valucon Rot KI-Stern links Gemini-Verlauf auswählen"
+                aria-pressed="false"
+                title="25_valucon_rot_stern_links_gemini.svg">
+
+                <img src="25_valucon_rot_stern_links_gemini.svg" alt="valucon Rot KI-Stern links Gemini-Verlauf" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="26_anthrazit_glow_stern_links_copilot.svg"
+                aria-label="Anthrazit Glow KI-Stern links Copilot-Verlauf auswählen"
+                aria-pressed="false"
+                title="26_anthrazit_glow_stern_links_copilot.svg">
+
+                <img src="26_anthrazit_glow_stern_links_copilot.svg" alt="Anthrazit Glow KI-Stern links Copilot-Verlauf" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="27_valucon_koralle_stern_links_aurora.svg"
+                aria-label="valucon Koralle KI-Stern links Aurora-Verlauf auswählen"
+                aria-pressed="false"
+                title="27_valucon_koralle_stern_links_aurora.svg">
+
+                <img src="27_valucon_koralle_stern_links_aurora.svg" alt="valucon Koralle KI-Stern links Aurora-Verlauf" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="28_valucon_doppelring_stern_links_spektrum.svg"
+                aria-label="valucon Doppelring KI-Stern links Spektrum-Verlauf auswählen"
+                aria-pressed="false"
+                title="28_valucon_doppelring_stern_links_spektrum.svg">
+
+                <img src="28_valucon_doppelring_stern_links_spektrum.svg" alt="valucon Doppelring KI-Stern links Spektrum-Verlauf" />
+
+              </button>
 
             </div>
         </div>
@@ -704,7 +748,7 @@
           <button
             type="button"
             id="openDownloadIconsModalBtn"
-            title="Alle 24 Icons herunterladen"
+            title="Alle 28 Icons herunterladen"
             class="inline-flex items-center gap-1.5 px-2.5 py-1
                    rounded-md bg-white hover:bg-[#F7ECEE]
                    text-[#26303D] hover:text-[#9C2A3C]
@@ -1739,7 +1783,7 @@
         <h2
           id="downloadIconsModalHeading"
           class="text-base font-bold text-[#26303D]">
-          Alle 24 Icons herunterladen
+          Alle 28 Icons herunterladen
         </h2>
 
         <button
@@ -1773,7 +1817,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
 
-          <span>Alle 24 als ZIP laden</span>
+          <span>Alle 28 als ZIP laden</span>
 
         </button>
 
@@ -1856,7 +1900,11 @@
       '21_valucon_rot_stern_links_bling.svg',
       '22_anthrazit_glow_stern_links_bling.svg',
       '23_valucon_koralle_stern_links_bling.svg',
-      '24_valucon_doppelring_stern_links_bling.svg'
+      '24_valucon_doppelring_stern_links_bling.svg',
+      '25_valucon_rot_stern_links_gemini.svg',
+      '26_anthrazit_glow_stern_links_copilot.svg',
+      '27_valucon_koralle_stern_links_aurora.svg',
+      '28_valucon_doppelring_stern_links_spektrum.svg'
     ];
 
 
@@ -3521,14 +3569,14 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'apte_ng_ki_icons_24.zip';
+          a.download = 'apte_ng_ki_icons_28.zip';
           document.body.appendChild(a);
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
 
           if (downloadZipStatus) downloadZipStatus.textContent = `${loadedCount} Icons gepackt.`;
-          notify('ZIP mit allen 24 Icons wird heruntergeladen.');
+          notify('ZIP mit allen 28 Icons wird heruntergeladen.');
         } catch (err) {
           console.error(err);
           if (downloadZipStatus) downloadZipStatus.textContent = 'ZIP fehlgeschlagen.';
