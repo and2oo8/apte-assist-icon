@@ -62,7 +62,15 @@
       transform: scale(0.95);
     }
 
-    /* ICON-AUSWAHL ALS BILDLEISTE */
+    /* ICON-AUSWAHL ALS BILDLEISTE (MAX. 16 PRO ZEILE) */
+
+    #iconSelectionBar {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 36px);
+      gap: 6px;
+      width: 100%;
+      max-width: 666px; /* 16 * 36px + 15 * 6px */
+    }
 
     .icon-choice {
       width: 36px;
@@ -401,20 +409,19 @@
       </div>
 
 
-      <!-- ZEILE 2: 16 ICONS + GRÖSSE + POSITION -->
+      <!-- ZEILE 2: 24 ICONS (MAX. 16 PRO ZEILE) + GRÖSSE + POSITION -->
       <div
-        class="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2
+        class="flex flex-wrap items-start justify-between gap-3
                pt-1.5 border-t border-slate-200 text-xs">
 
-        <div class="flex flex-wrap xl:flex-nowrap items-center gap-2 min-w-0">
-          <span class="text-slate-600 font-semibold whitespace-nowrap shrink-0">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <span class="text-slate-600 font-semibold whitespace-nowrap shrink-0 pt-2">
             Icon:
           </span>
           <div
               id="iconSelectionBar"
               role="group"
-              aria-label="Buttongrafik auswählen"
-              class="flex flex-wrap xl:flex-nowrap items-center gap-1.5">
+              aria-label="Buttongrafik auswählen">
 
               <button
                 type="button"
@@ -600,6 +607,94 @@
                 <img src="16_hell_rot_ki_bling.svg" alt="Off White KI-Bling" />
 
               </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="17_valucon_rot_stern_links.svg"
+                aria-label="valucon Rot KI-Stern links auswählen"
+                aria-pressed="false"
+                title="17_valucon_rot_stern_links.svg">
+
+                <img src="17_valucon_rot_stern_links.svg" alt="valucon Rot KI-Stern links" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="18_anthrazit_glow_stern_links.svg"
+                aria-label="Anthrazit Glow KI-Stern links auswählen"
+                aria-pressed="false"
+                title="18_anthrazit_glow_stern_links.svg">
+
+                <img src="18_anthrazit_glow_stern_links.svg" alt="Anthrazit Glow KI-Stern links" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="19_valucon_koralle_stern_links.svg"
+                aria-label="valucon Koralle KI-Stern links auswählen"
+                aria-pressed="false"
+                title="19_valucon_koralle_stern_links.svg">
+
+                <img src="19_valucon_koralle_stern_links.svg" alt="valucon Koralle KI-Stern links" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="20_valucon_doppelring_stern_links.svg"
+                aria-label="valucon Doppelring KI-Stern links auswählen"
+                aria-pressed="false"
+                title="20_valucon_doppelring_stern_links.svg">
+
+                <img src="20_valucon_doppelring_stern_links.svg" alt="valucon Doppelring KI-Stern links" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="21_valucon_rot_stern_links_bling.svg"
+                aria-label="valucon Rot KI-Stern links Bling auswählen"
+                aria-pressed="false"
+                title="21_valucon_rot_stern_links_bling.svg">
+
+                <img src="21_valucon_rot_stern_links_bling.svg" alt="valucon Rot KI-Stern links Bling" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="22_anthrazit_glow_stern_links_bling.svg"
+                aria-label="Anthrazit Glow KI-Stern links Bling auswählen"
+                aria-pressed="false"
+                title="22_anthrazit_glow_stern_links_bling.svg">
+
+                <img src="22_anthrazit_glow_stern_links_bling.svg" alt="Anthrazit Glow KI-Stern links Bling" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="23_valucon_koralle_stern_links_bling.svg"
+                aria-label="valucon Koralle KI-Stern links Bling auswählen"
+                aria-pressed="false"
+                title="23_valucon_koralle_stern_links_bling.svg">
+
+                <img src="23_valucon_koralle_stern_links_bling.svg" alt="valucon Koralle KI-Stern links Bling" />
+
+              </button>
+              <button
+                type="button"
+                class="icon-choice"
+                data-icon="24_valucon_doppelring_stern_links_bling.svg"
+                aria-label="valucon Doppelring KI-Stern links Bling auswählen"
+                aria-pressed="false"
+                title="24_valucon_doppelring_stern_links_bling.svg">
+
+                <img src="24_valucon_doppelring_stern_links_bling.svg" alt="valucon Doppelring KI-Stern links Bling" />
+
+              </button>
 
             </div>
         </div>
@@ -609,7 +704,7 @@
           <button
             type="button"
             id="openDownloadIconsModalBtn"
-            title="Alle 16 Icons herunterladen"
+            title="Alle 24 Icons herunterladen"
             class="inline-flex items-center gap-1.5 px-2.5 py-1
                    rounded-md bg-white hover:bg-[#F7ECEE]
                    text-[#26303D] hover:text-[#9C2A3C]
@@ -1644,7 +1739,7 @@
         <h2
           id="downloadIconsModalHeading"
           class="text-base font-bold text-[#26303D]">
-          Alle 16 Icons herunterladen
+          Alle 24 Icons herunterladen
         </h2>
 
         <button
@@ -1678,7 +1773,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
 
-          <span>Alle 16 als ZIP laden</span>
+          <span>Alle 24 als ZIP laden</span>
 
         </button>
 
@@ -1753,7 +1848,15 @@
       '13_dunkelgrau_ki_bling_cool.svg',
       '14_dunkelgrau_ki_bling_aurora.svg',
       '15_hell_grau_ki_bling.svg',
-      '16_hell_rot_ki_bling.svg'
+      '16_hell_rot_ki_bling.svg',
+      '17_valucon_rot_stern_links.svg',
+      '18_anthrazit_glow_stern_links.svg',
+      '19_valucon_koralle_stern_links.svg',
+      '20_valucon_doppelring_stern_links.svg',
+      '21_valucon_rot_stern_links_bling.svg',
+      '22_anthrazit_glow_stern_links_bling.svg',
+      '23_valucon_koralle_stern_links_bling.svg',
+      '24_valucon_doppelring_stern_links_bling.svg'
     ];
 
 
@@ -3418,14 +3521,14 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'apte_ng_ki_icons_16.zip';
+          a.download = 'apte_ng_ki_icons_24.zip';
           document.body.appendChild(a);
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
 
           if (downloadZipStatus) downloadZipStatus.textContent = `${loadedCount} Icons gepackt.`;
-          notify('ZIP mit allen 16 Icons wird heruntergeladen.');
+          notify('ZIP mit allen 24 Icons wird heruntergeladen.');
         } catch (err) {
           console.error(err);
           if (downloadZipStatus) downloadZipStatus.textContent = 'ZIP fehlgeschlagen.';
