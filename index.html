@@ -6,6 +6,7 @@
   <title>APTE-NG Startseite – KI-Button &amp; Assistent Mockup</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -604,6 +605,24 @@
         </div>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+
+          <button
+            type="button"
+            id="openDownloadIconsModalBtn"
+            title="Alle 16 Icons herunterladen"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1
+                   rounded-md bg-white hover:bg-[#F7ECEE]
+                   text-[#26303D] hover:text-[#9C2A3C]
+                   text-xs font-semibold border border-slate-300
+                   whitespace-nowrap shrink-0 transition">
+
+            <svg class="w-3.5 h-3.5 shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+
+            <span>Icons herunterladen</span>
+
+          </button>
 
           <div class="flex items-center gap-1.5">
             <span class="text-slate-600 font-medium shrink-0">
@@ -1595,6 +1614,106 @@
                  hover:bg-[#862232] text-white
                  text-xs sm:text-sm font-semibold">
           Grafik übernehmen
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ====================================================== -->
+  <!-- ICONS HERUNTERLADEN MODAL                              -->
+  <!-- ====================================================== -->
+
+  <div
+    id="downloadIconsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="downloadIconsModalHeading"
+    class="fixed inset-0 z-50 hidden items-center
+           justify-center bg-slate-900/55 p-4">
+
+    <div
+      class="bg-white border border-slate-200 rounded-xl
+             shadow-2xl max-w-2xl w-full p-5 max-h-[85vh] flex flex-col">
+
+      <div class="flex items-center justify-between mb-2 shrink-0">
+
+        <h2
+          id="downloadIconsModalHeading"
+          class="text-base font-bold text-[#26303D]">
+          Alle 16 Icons herunterladen
+        </h2>
+
+        <button
+          type="button"
+          id="closeDownloadIconsModalBtn"
+          aria-label="Dialog schließen"
+          class="text-slate-400 hover:text-slate-700
+                 text-xl font-bold leading-none">
+          ×
+        </button>
+
+      </div>
+
+      <p class="text-xs text-slate-600 mb-3 shrink-0">
+        Lade das komplette Paket als ZIP-Archiv oder einzelne SVG-Dateien direkt herunter.
+        Bei lokalem Öffnen über <code class="bg-slate-100 px-1 py-0.5 rounded">file://</code>
+        blockieren Browser das automatische Packen als ZIP aus Sicherheitsgründen. Nutze dann
+        die Einzel-Links unten oder einen lokalen Webserver.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2 mb-3 shrink-0">
+
+        <button
+          type="button"
+          id="downloadAllZipBtn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg
+                 bg-[#9C2A3C] hover:bg-[#862232] text-white
+                 text-xs sm:text-sm font-semibold transition">
+
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+
+          <span>Alle 16 als ZIP laden</span>
+
+        </button>
+
+        <button
+          type="button"
+          id="downloadCurrentIconBtn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg
+                 bg-[#F7ECEE] hover:bg-[#E5C2C8]/60 text-[#9C2A3C]
+                 border border-[#E5C2C8] text-xs sm:text-sm font-semibold transition">
+
+          <span>Aktuelles Icon laden</span>
+
+        </button>
+
+        <span
+          id="downloadZipStatus"
+          class="text-xs text-slate-500">
+        </span>
+
+      </div>
+
+      <div
+        id="downloadIconsList"
+        class="grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto subtle-scroll pr-1 flex-1">
+      </div>
+
+      <div class="mt-4 flex justify-end shrink-0">
+
+        <button
+          type="button"
+          id="cancelDownloadIconsModalBtn"
+          class="px-3.5 py-1.5 rounded-lg border border-slate-300
+                 text-xs sm:text-sm font-semibold
+                 text-[#26303D] hover:bg-slate-50">
+          Schließen
         </button>
 
       </div>
@@ -3087,6 +3206,15 @@
 
         }
 
+        else if (
+          downloadIconsModal &&
+          !downloadIconsModal.classList.contains('hidden')
+        ) {
+
+          closeDownloadIconsModal();
+
+        }
+
         else if (appState.assistantOpen) {
 
           setAssistantOpen(false);
@@ -3173,6 +3301,138 @@
         item.addEventListener('click', () => {
           setActionsMenuOpen(false);
         });
+      });
+    }
+
+
+
+    // ======================================================
+    // ICONS HERUNTERLADEN (ZIP & EINZELDATEIEN)
+    // ======================================================
+
+    const downloadIconsModal = document.getElementById('downloadIconsModal');
+    const downloadIconsList = document.getElementById('downloadIconsList');
+    const downloadZipStatus = document.getElementById('downloadZipStatus');
+    const downloadAllZipBtn = document.getElementById('downloadAllZipBtn');
+
+    function renderDownloadIconsList() {
+      if (!downloadIconsList) return;
+      downloadIconsList.innerHTML = ALLOWED_ICONS.map(filename => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50/70">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${filename}" alt="${filename}" class="w-8 h-8 object-contain shrink-0 bg-white rounded border border-slate-200 p-0.5" />
+            <span class="text-[11px] font-medium text-[#26303D] truncate" title="${filename}">${filename}</span>
+          </div>
+          <a
+            href="${filename}"
+            download="${filename}"
+            class="shrink-0 px-2.5 py-1 rounded-md bg-white hover:bg-[#F7ECEE]
+                   text-[#9C2A3C] border border-[#E5C2C8] text-[11px] font-semibold transition">
+            SVG
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function openDownloadIconsModal() {
+      renderDownloadIconsList();
+      if (downloadZipStatus) downloadZipStatus.textContent = '';
+      if (downloadIconsModal) {
+        downloadIconsModal.classList.remove('hidden');
+        downloadIconsModal.classList.add('flex');
+      }
+    }
+
+    function closeDownloadIconsModal() {
+      if (downloadIconsModal) {
+        downloadIconsModal.classList.add('hidden');
+        downloadIconsModal.classList.remove('flex');
+      }
+    }
+
+    const openDownloadIconsModalBtn = document.getElementById('openDownloadIconsModalBtn');
+    if (openDownloadIconsModalBtn) {
+      openDownloadIconsModalBtn.addEventListener('click', openDownloadIconsModal);
+    }
+
+    const closeDownloadIconsModalBtn = document.getElementById('closeDownloadIconsModalBtn');
+    if (closeDownloadIconsModalBtn) {
+      closeDownloadIconsModalBtn.addEventListener('click', closeDownloadIconsModal);
+    }
+
+    const cancelDownloadIconsModalBtn = document.getElementById('cancelDownloadIconsModalBtn');
+    if (cancelDownloadIconsModalBtn) {
+      cancelDownloadIconsModalBtn.addEventListener('click', closeDownloadIconsModal);
+    }
+
+    const downloadCurrentIconBtn = document.getElementById('downloadCurrentIconBtn');
+    if (downloadCurrentIconBtn) {
+      downloadCurrentIconBtn.addEventListener('click', () => {
+        const label = appState.customGraphicLabel || DEFAULT_ICON;
+        if (ALLOWED_ICONS.includes(label)) {
+          const a = document.createElement('a');
+          a.href = label;
+          a.download = label;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          notify(`Download gestartet: ${label}`);
+        } else {
+          notify('Aktuelle Grafik ist kein Standard-Icon.');
+        }
+      });
+    }
+
+    if (downloadAllZipBtn) {
+      downloadAllZipBtn.addEventListener('click', async () => {
+        if (typeof JSZip === 'undefined') {
+          notify('JSZip konnte nicht geladen werden (Internetverbindung prüfen).');
+          if (downloadZipStatus) downloadZipStatus.textContent = 'JSZip nicht verfügbar.';
+          return;
+        }
+
+        if (window.location.protocol === 'file:') {
+          notify('ZIP-Export ist unter file:// blockiert. Bitte Einzel-Links nutzen oder lokal per HTTP öffnen.');
+          if (downloadZipStatus) downloadZipStatus.textContent = 'Unter file:// blockiert.';
+          return;
+        }
+
+        downloadAllZipBtn.disabled = true;
+        if (downloadZipStatus) downloadZipStatus.textContent = 'Erstelle ZIP …';
+
+        try {
+          const zip = new JSZip();
+          let loadedCount = 0;
+
+          for (const filename of ALLOWED_ICONS) {
+            const response = await fetch(filename);
+            if (!response.ok) {
+              throw new Error(`Fehler bei ${filename} (${response.status})`);
+            }
+            const svgText = await response.text();
+            zip.file(filename, svgText);
+            loadedCount += 1;
+          }
+
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'apte_ng_ki_icons_16.zip';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          if (downloadZipStatus) downloadZipStatus.textContent = `${loadedCount} Icons gepackt.`;
+          notify('ZIP mit allen 16 Icons wird heruntergeladen.');
+        } catch (err) {
+          console.error(err);
+          if (downloadZipStatus) downloadZipStatus.textContent = 'ZIP fehlgeschlagen.';
+          notify('ZIP konnte nicht erstellt werden. Bitte Einzel-Links nutzen.');
+        } finally {
+          downloadAllZipBtn.disabled = false;
+        }
       });
     }
 
